@@ -15,8 +15,11 @@ class TaskService {
         return task;
     }
 
-    list() {
-        return this.tasks;
+    list(completed?: boolean) {
+        if (completed === undefined) {
+            return this.tasks;
+        }
+        return this.tasks.filter(task => task.completed === completed);
     }
 
     findById(id: number) {

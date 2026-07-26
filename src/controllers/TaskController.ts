@@ -10,7 +10,19 @@ class TaskController {
     }
 
     list(req: Request, res: Response) {
-        return res.json(taskService.list());
+        const completed = req.query.completed;
+
+        if (completed === undefined) {
+            return res.json(taskService.list());
+        }
+
+        if (completed !== "true" && completed !== "false") {
+            return res.status(400).json({
+                message: "O parâmetro 'completed' deve ser 'true' ou 'false'."
+            });
+        }
+
+        return res.json(taskService.list(completed === "true"));
     }
 
     findById(req: Request, res: Response) {
@@ -40,14 +52,14 @@ class TaskController {
         return res.json(task);
     }
 
-    delete(req: Request, res:Response){
+    delete(req: Request, res: Response) {
         const id = Number(req.params.id);
         const deleted = taskService.delete(id);
 
-        if(!deleted){
+        if (!deleted) {
 
             return res.status(404).json({
-                message:"Task não encontrada"
+                message: "Task não encontrada"
             });
         }
 
